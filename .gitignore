@@ -1,0 +1,17 @@
+# Local sanctum state and generated relics
+.deps/
+.pydeps_gui/
+.venv/
+__pycache__/
+*.pyc
+data/
+cache/
+logs/
+.tmp/
+.pytest_cache/
+
+# Local build / editor wasteland
+*.bak
+*.tmp
+.idea/
+.vscode/
