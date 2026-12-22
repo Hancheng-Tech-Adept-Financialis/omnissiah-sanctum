@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B0A0A">
+  <meta name="description" content="全知圣殿：机魂唤醒协议 — Omnissiah Sanctum Launcher">
+  <title>全知圣殿 · 机魂唤醒协议 | Omnissiah Sanctum</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0A0A'/%3E%3Cg fill='none' stroke='%23C5A059' stroke-width='5'%3E%3Ccircle cx='32' cy='32' r='21' stroke-dasharray='7 6'/%3E%3Ccircle cx='32' cy='32' r='14' stroke-width='3'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='5' fill='%23E5A93C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=bell25d">
+<script defer src="js/gear.js?v=bell25d"></script>
+<script defer src="js/audio.js?v=bell25d"></script>
+<script defer src="js/app.js?v=bell25d"></script>
+</head>
+<body>
+
+<!-- ══════════════ GLOBAL SVG SYMBOLS ══════════════ -->
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="filigree-corner" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3H47M3 3V47"/>
+        <path d="M8 8H28Q40 8 40 19Q40 29 31 29Q24 29 24 22Q24 16 30 16Q35 16 35 21"/>
+        <path d="M8 8V28Q8 40 19 40Q29 40 29 31Q29 24 22 24Q16 24 16 30Q16 35 21 35"/>
+        <path d="M8 57Q17 51 27 57Q35 62 31 72Q28 80 19 78Q12 75 16 68Q19 63 24 67"/>
+        <path d="M57 8Q51 17 57 27Q62 35 72 31Q80 28 78 19Q75 12 68 16Q63 19 67 24"/>
+        <path d="M4 62H51Q62 62 65 52Q68 43 60 38Q52 33 47 40Q43 47 51 50"/>
+        <path d="M62 4V51Q62 62 52 65Q43 68 38 60Q33 52 40 47Q47 43 50 51"/>
+        <path d="M4 77H39M77 4V39" opacity=".5"/>
+        <path d="M47 47l5-8 5 8-5 8z" fill="currentColor" stroke="none"/>
+        <circle cx="51" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+        <circle cx="12" cy="51" r="1.7" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+
+    <symbol id="sanctum-sigil" viewBox="0 0 200 220">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M100 3l9 19-9 13-9-13z" fill="currentColor" stroke="none"/>
+        <path d="M26 43l23-8 15 15-17 17z" fill="currentColor" stroke="none" opacity=".72"/>
+        <path d="M174 43l-23-8-15 15 17 17z" fill="currentColor" stroke="none" opacity=".72"/>
+        <path d="M12 86l16 6 3 14-19-4z" fill="currentColor" stroke="none" opacity=".5"/>
+        <path d="M188 86l-16 6-3 14 19-4z" fill="currentColor" stroke="none" opacity=".5"/>
+        <circle cx="100" cy="108" r="74" stroke-width="15" stroke-dasharray="21 17.74"/>
+        <circle cx="100" cy="108" r="68" stroke-width="5"/>
+        <circle cx="100" cy="108" r="57" stroke-width="1.4" opacity=".75"/>
+        <path d="M55 108L100 75l45 33-45 33z" stroke-width="2.6"/>
+        <path d="M70 108L100 86l30 22-30 22z" stroke-width="1.2" opacity=".65"/>
+        <circle cx="100" cy="108" r="21" fill="currentColor" stroke="none"/>
+        <path d="M100 88l8 18-8 23-8-23z" fill="#170d08" stroke="none"/>
+        <circle cx="46" cy="108" r="3.2" fill="currentColor" stroke="none"/>
+        <circle cx="154" cy="108" r="3.2" fill="currentColor" stroke="none"/>
+        <path d="M66 160Q100 177 134 160" stroke-width="2" opacity=".8"/>
+        <path d="M100 151V188M88 171h24M92 188h16" stroke-width="2.8"/>
+        <path d="M78 195Q100 202 122 195" stroke-width="1.4" opacity=".7"/>
+        <path d="M82 204Q100 210 118 204" stroke-width="1" opacity=".45"/>
+      </g>
+    </symbol>
+
+    <symbol id="icon-dossier" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 3h9.5L19 6.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/>
+        <path d="M15.5 3v4H19M8 9h7M8 12h5M8 15h3"/>
+        <circle cx="16" cy="17" r="3"/>
+        <circle cx="16" cy="17" r="1" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+
+    <symbol id="icon-altar" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 3.5h14c0 5-2.3 8-5.6 9V17H17v3H7v-3h3.6v-4.5C7.3 11.5 5 8.5 5 3.5z"/>
+        <path d="M8.5 7.5h7M12 6v3.2M10.4 7.6h3.2"/>
+        <path d="M9 20.5h6" opacity=".6"/>
+      </g>
+    </symbol>
+
+    <symbol id="icon-voice" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/>
+      </g>
+    </symbol>
+
+    <symbol id="icon-save" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/>
+        <path d="M7.5 4v5h7V4M8 20v-7h8v7M10.5 16h3"/>
+      </g>
+    </symbol>
+
+    <symbol id="icon-wake" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13.5 2.8L5 13.2h5.4L9.6 21.2 19 10.6h-5.6z"/>
+        <path d="M2.5 6.5l2 1M21.5 17.5l-2-1" opacity=".65"/>
+      </g>
+    </symbol>
+
+    <symbol id="icon-calibrate" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3.2"/>
+        <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/>
+        <circle cx="12" cy="12" r="7.6" stroke-dasharray="2.2 3.4" opacity=".55"/>
+      </g>
+    </symbol>
+
+    <symbol id="icon-sound-on" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 9.5h3l4-3.2v11.4l-4-3.2H4z" fill="currentColor" stroke="none"/>
+        <path d="M14.5 9a4.4 4.4 0 0 1 0 6M17.3 6.5a8 8 0 0 1 0 11"/>
+      </g>
+    </symbol>
+
+    <symbol id="icon-sound-off" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 9.5h3l4-3.2v11.4l-4-3.2H4z" fill="currentColor" stroke="none"/>
+        <path d="M15 9.5l5 5M20 9.5l-5 5"/>
+      </g>
+    </symbol>
+
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="icon-diamond" viewBox="0 0 24 24">
+      <path d="M12 2l5 10-5 10-5-10z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M12 7l2.2 5-2.2 5-2.2-5z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="icon-mechanicus-emblem" viewBox="0 0 240 300">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="120" cy="140" r="92" stroke-width="18" stroke-dasharray="25 23.1"/>
+        <circle cx="120" cy="140" r="84" stroke-width="5"/>
+        <circle cx="120" cy="140" r="69" stroke-width="1.6" opacity=".7"/>
+        <path d="M56 80l20 22M184 80l-20 22M48 178l28-12M192 178l-28-12" stroke-width="2" opacity=".65"/>
+        <path d="M120 51l13 25-13 22-13-22z" fill="currentColor"/>
+        <path d="M69 151c0-32 20-52 51-52 16 0 29 6 37 17v49l-16 20h-14v-19h-13v19h-15v-19h-13v19H75l-16-20v-19c-2-12 4-22 10-29z" fill="#15100c" stroke="currentColor" stroke-width="4"/>
+        <circle cx="99" cy="134" r="12" fill="currentColor"/>
+        <circle cx="145" cy="134" r="12" fill="currentColor"/>
+        <circle cx="99" cy="134" r="4" fill="#2f0d08" stroke="none"/>
+        <circle cx="145" cy="134" r="7" fill="#2f0d08" stroke="none"/>
+        <path d="M120 143l-7 15h14z" fill="currentColor" stroke="none"/>
+        <path d="M111 172v16M120 172v16M129 172v16" stroke-width="2.4" opacity=".65"/>
+        <path d="M84 62L120 34l36 28-8 14-28-19-28 19z" fill="currentColor" stroke="none"/>
+        <path d="M83 236h74M93 249h54M103 262h34" stroke-width="2.6" opacity=".7"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ══════════════ GLOBAL CRT / FILM LAYERS ══════════════ -->
+<div class="crt-overlay" aria-hidden="true">
+  <div class="crt-scanlines"></div>
+  <div class="crt-noise"></div>
+  <div class="crt-vignette"></div>
+  <div class="crt-flicker"></div>
+</div>
+<div id="toastHost" class="toast-host" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ══════════════ PHASE 1 · COGITATOR WAKE TERMINAL ══════════════ -->
+<section id="phase-ritual" class="phase ritual-phase active" data-phase="ritual" aria-label="沉思者唤醒终端" data-testid="phase-ritual">
+  <div class="ritual-backdrop" aria-hidden="true">
+    <div class="ritual-nebula"></div>
+    <div class="ritual-cog ritual-cog-right">
+      <svg viewBox="-150 -150 300 300">
+        <g data-gear data-teeth="26" data-radius="136" data-root="119" data-hole="80" data-spokes="0" fill="none" stroke="currentColor" stroke-width="1.5"></g>
+        <circle cx="0" cy="0" r="70" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 10"/>
+        <circle cx="0" cy="0" r="46" fill="none" stroke="currentColor" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="ritual-cog ritual-cog-left">
+      <svg viewBox="-150 -150 300 300">
+        <g data-gear data-teeth="18" data-radius="112" data-root="96" data-hole="58" data-spokes="0" fill="none" stroke="currentColor" stroke-width="1.8"></g>
+        <circle cx="0" cy="0" r="48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6"/>
+      </svg>
+    </div>
+    <svg class="ritual-arches" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#C5A059">
+        <path d="M170 900V360C170 190 330 86 500 40M1270 900V360C1270 190 1110 86 940 40" opacity=".22"/>
+        <path d="M212 900V372C212 224 351 122 500 72M1228 900V372C1228 224 1089 122 940 72" opacity=".14"/>
+        <path d="M720 0V134M470 36Q720 160 970 36" opacity=".15"/>
+        <path d="M32 0V210Q32 290 102 300M1408 0V210Q1408 290 1338 300" opacity=".15"/>
+        <circle cx="720" cy="132" r="22" opacity=".3"/>
+        <path d="M720 106l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" opacity=".45"/>
+      </g>
+    </svg>
+    <div class="crt-horizon"></div>
+  </div>
+
+  <header class="phase-top ritual-top">
+    <div class="mini-brand">
+      <svg class="mini-sigil" viewBox="0 0 200 220" aria-hidden="true"><use href="#sanctum-sigil"></use></svg>
+      <div class="mini-brand-copy">
+        <strong>全知圣殿</strong>
+        <span>OMNISSIAH SANCTUM</span>
+      </div>
+    </div>
+    <div class="rite-tag"><span>RITE I</span><i></i><span>COGITATOR WAKE</span></div>
+  </header>
+
+  <main class="ritual-shell">
+    <div class="ritual-intro">
+      <div class="eyebrow">RITE I <span class="diamond">◆</span> MACHINE-SPIRIT AWAKENING</div>
+      <h1 class="gold-title ritual-title">沉思者唤醒终端</h1>
+      <p class="latin-sub">COGITATOR WAKE TERMINAL <span>✦</span> 四重阵列 · 圣约校验</p>
+    </div>
+
+    <div class="terminal-window ornate-frame" data-corners data-testid="ritual-terminal">
+      <div class="terminal-head">
+        <div class="terminal-head-left">
+          <span class="terminal-glyph">◈</span>
+          <span>COGITATOR ARRAY</span>
+          <i>//</i>
+          <span>SANCTUM BUS 0x0M</span>
+        </div>
+        <div class="terminal-head-center"><span class="terminal-pulse"></span> RITUAL EXECUTION IN PROGRESS</div>
+        <div class="terminal-lamps" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-body-mark" aria-hidden="true">MACHINA</div>
+        <div class="terminal-log" id="ritualLog" role="log" aria-live="polite" aria-label="唤醒仪式日志" data-testid="ritual-log">
+          <div class="log-line log-sys"><span class="log-time">[00:00:00]</span><span class="log-text">连接圣殿总线……等待机魂应答</span></div>
+        </div>
+        <div class="terminal-progress">
+          <div class="progress-meta">
+            <span class="progress-label"><span class="mini-diamond">◆</span> 四重沉思者阵列 · 唤醒圣约</span>
+            <span class="progress-numbers"><b id="ritualCounter" data-testid="ritual-counter">00 / 04</b><span class="sep">✦</span><b id="ritualPercent" data-testid="ritual-percent">0%</b></span>
+          </div>
+          <div class="ritual-progress" id="ritualProgress" role="progressbar" aria-label="唤醒仪式进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-testid="ritual-progress">
+            <div class="ritual-progress-track">
+              <div class="ritual-progress-fill" id="ritualFill"></div>
+              <div class="ritual-progress-shimmer"></div>
+              <div class="ritual-progress-ticks" aria-hidden="true"></div>
+              <div class="ritual-progress-segs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="ritual-progress-head" id="ritualHead" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><g data-gear data-teeth="10" data-radius="15" data-root="11.5" data-hole="4.5" data-spokes="0" fill="#E5A93C" stroke="#2a1608" stroke-width="1"></g></svg>
+            </div>
+          </div>
+          <div class="progress-arrays" id="ritualArrayMarks" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="terminal-foot">
+        <span><i class="status-dot"></i> VOX LINK SECURE</span>
+        <span>OMNISSIAH v.012.M42</span>
+        <span class="terminal-foot-code">01001111 01001101 01001110 01001001</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="phase-footer ritual-foot">
+    <span>LITANY OF AWAKENING <i>//</i> 赞美万机之神</span>
+    <span>DOMUS OMNISSIAH <i>·</i> ANNO MECHANICUS 012.M42</span>
+  </footer>
+</section>
+
+<!-- ══════════════ PHASE 2A · THE SOVEREIGN BELL ══════════════ -->
+<section id="phase-bell" class="phase bell-phase" data-phase="bell" aria-label="统御大钟 · 三响" aria-hidden="true" inert data-testid="phase-bell">
+  <!-- 2.5D sovereign bell: cathedral background → dust/sound waves → transparent foreground bell. -->
+  <div class="bell-scene" id="bellScene" data-testid="bell-scene">
+    <div class="bell-bg-layer" id="bellBgLayer" aria-hidden="true">
+      <img class="bell-bg-img" id="bellBgImage" src="../assets/images/sanctum_bg.png" alt="" draggable="false">
+    </div>
+    <div class="bell-ambient-veil" aria-hidden="true"></div>
+    <div class="bell-particles" id="bellParticles" aria-hidden="true"></div>
+    <div class="bell-aura" id="bellAura" aria-hidden="true"></div>
+    <div class="bell-toll-waves" id="bellTollWaves" aria-hidden="true" data-testid="bell-toll-waves"></div>
+    <div class="bell-foreground-stage" aria-hidden="true">
+      <div class="bell-swing-pivot" id="bellSwingPivot">
+        <img class="bell-foreground" id="bellForegroundImage" src="../assets/images/omnissiah_bell.png" alt="" draggable="false" data-testid="bell-foreground-image">
+      </div>
+    </div>
+    <div class="bell-amber-flash" id="bellAmberFlash" aria-hidden="true"></div>
+    <div class="bell-red-flash" id="bellRedFlash" aria-hidden="true"></div>
+    <div class="bell-scene-vignette" aria-hidden="true"></div>
+  </div>
+  <audio id="bellAudio" preload="auto" aria-hidden="true" data-testid="bell-audio"></audio>
+  <div class="bell-video-shade" aria-hidden="true"></div>
+
+  <div id="bellFallback" class="bell-fallback" aria-hidden="true" data-testid="bell-fallback">
+    <div class="bell-fallback-glow"></div>
+    <div class="bell-rays" aria-hidden="true"></div>
+    <svg class="bell-fallback-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="bfBg" cx="50%" cy="38%" r="70%">
+          <stop offset="0" stop-color="#2b190e"/>
+          <stop offset=".45" stop-color="#120c09"/>
+          <stop offset="1" stop-color="#050505"/>
+        </radialGradient>
+        <radialGradient id="bfHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ffd57b" stop-opacity=".55"/>
+          <stop offset=".45" stop-color="#e5a93c" stop-opacity=".2"/>
+          <stop offset="1" stop-color="#E5A93C" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="bfBronze" x1="0" y1="0" x2="1" y2=".15">
+          <stop offset="0" stop-color="#3d2911"/>
+          <stop offset=".13" stop-color="#a37838"/>
+          <stop offset=".3" stop-color="#f0cf86"/>
+          <stop offset=".45" stop-color="#b58942"/>
+          <stop offset=".62" stop-color="#6e4f22"/>
+          <stop offset=".8" stop-color="#c39a52"/>
+          <stop offset="1" stop-color="#3d2911"/>
+        </linearGradient>
+        <linearGradient id="bfBronzeDark" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#bc914d"/>
+          <stop offset=".42" stop-color="#725224"/>
+          <stop offset="1" stop-color="#281a0b"/>
+        </linearGradient>
+        <linearGradient id="bfLip" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e3be75"/>
+          <stop offset=".4" stop-color="#9c7438"/>
+          <stop offset="1" stop-color="#3d2a12"/>
+        </linearGradient>
+        <linearGradient id="bfClapper" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e1ba70"/>
+          <stop offset=".5" stop-color="#765326"/>
+          <stop offset="1" stop-color="#26170a"/>
+        </linearGradient>
+        <radialGradient id="bfFlash" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#fff2ca" stop-opacity=".95"/>
+          <stop offset=".35" stop-color="#E5A93C" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#E5A93C" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="bfRay" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd682" stop-opacity=".42"/>
+          <stop offset="1" stop-color="#E5A93C" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="1200" height="800" fill="url(#bfBg)"/>
+      <!-- rose-window ghost -->
+      <g opacity=".2" fill="none" stroke="#C5A059">
+        <circle cx="600" cy="350" r="305" stroke-width="2"/>
+        <circle cx="600" cy="350" r="272" stroke-width="1"/>
+        <circle cx="600" cy="350" r="172" stroke-width="1.5" stroke-dasharray="3 11"/>
+        <g stroke-width="1.2">
+          <path d="M600 45V655M295 350H905M384 134L816 566M816 134L384 566"/>
+          <path d="M600 45A305 305 0 0 1 816 134M600 45A305 305 0 0 0 384 134M295 350A305 305 0 0 1 384 566M905 350A305 305 0 0 0 816 566"/>
+        </g>
+        <path d="M600 20L632 76 600 104 568 76zM262 306L294 350 262 394 230 350zM938 306L970 350 938 394 906 350z" fill="#C5A059" opacity=".35"/>
+      </g>
+      <!-- gothic nave arches -->
+      <g fill="none" stroke="#C5A059" opacity=".2">
+        <path d="M110 800V395C110 250 270 150 445 95M1090 800V395C1090 250 930 150 755 95" stroke-width="2.5"/>
+        <path d="M155 800V412C155 288 309 187 455 132M1045 800V412C1045 288 891 187 745 132" stroke-width="1.2"/>
+        <path d="M55 800V350Q55 240 130 215M1145 800V350Q1145 240 1070 215" stroke-width="1.2"/>
+        <path d="M120 800h960" opacity=".6"/>
+      </g>
+      <!-- atmosphere glow -->
+      <ellipse cx="600" cy="460" rx="430" ry="400" fill="url(#bfHalo)" opacity=".72"/>
+      <g id="bellRays" opacity=".45">
+        <path d="M600 40L180 800h100z" fill="url(#bfRay)"/>
+        <path d="M600 40L410 800h80z" fill="url(#bfRay)"/>
+        <path d="M600 40L710 800h80z" fill="url(#bfRay)"/>
+        <path d="M600 40L920 800h100z" fill="url(#bfRay)"/>
+      </g>
+
+      <g id="bellAssembly" class="bell-assembly">
+        <!-- suspension chains and stays -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M600 -20V212" stroke="#b68a45" stroke-width="11"/>
+          <path d="M600 -20V212" stroke="#1b1108" stroke-width="4" stroke-dasharray="17 13"/>
+          <path d="M500 -20L565 205M700 -20L635 205" stroke="#8a6a38" stroke-width="5"/>
+          <path d="M438 -20L552 248M762 -20L648 248" stroke="#5e4624" stroke-width="3"/>
+          <path d="M510 -20L570 200M690 -20L630 200" stroke="#4d381d" stroke-width="2"/>
+          <circle cx="600" cy="214" r="12" fill="none" stroke="#C5A059" stroke-width="5"/>
+        </g>
+        <!-- crown gear -->
+        <g data-gear data-teeth="14" data-radius="62" data-root="49" data-hole="25" data-spokes="6" data-cut="8.5" transform="translate(600 266)" fill="url(#bfBronze)" stroke="#2b1a08" stroke-width="1.5"></g>
+        <!-- gothic shoulders -->
+        <path d="M548 282Q600 250 652 282L670 326Q600 289 530 326Z" fill="url(#bfBronzeDark)" stroke="#2a1b0b" stroke-width="2"/>
+        <!-- bell body -->
+        <path class="bell-body" d="M548 292C522 332 501 386 491 438C482 490 463 531 426 558C402 575 373 584 346 591C329 596 324 614 338 624C384 643 474 654 600 654C726 654 816 643 862 624C876 614 871 596 854 591C827 584 798 575 774 558C737 531 718 490 709 438C699 386 678 332 652 292Z" fill="url(#bfBronze)" stroke="#2a1a09" stroke-width="3"/>
+        <!-- dark inner shading on sides -->
+        <path d="M548 292C522 332 501 386 491 438C482 490 463 531 426 558C402 575 373 584 346 591L362 605C401 595 441 572 475 539C526 497 525 435 539 376C544 345 554 321 566 296Z" fill="#1a1007" opacity=".4"/>
+        <path d="M652 292C678 332 699 386 709 438C718 490 737 531 774 558C798 575 827 584 854 591L838 605C799 595 759 572 725 539C674 497 675 435 661 376C656 345 646 321 634 296Z" fill="#1a1007" opacity=".42"/>
+        <!-- specular sweep -->
+        <path d="M566 320C548 363 538 403 535 438C532 469 528 498 516 522" fill="none" stroke="#ffe8b1" stroke-width="8" stroke-linecap="round" opacity=".27"/>
+        <path d="M690 340C700 377 702 407 704 430" fill="none" stroke="#1b1108" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+        <!-- embossed bands -->
+        <path d="M511 390Q600 417 689 390" fill="none" stroke="#37250f" stroke-width="5" opacity=".85"/>
+        <path d="M511 398Q600 425 689 398" fill="none" stroke="#f6d993" stroke-width="1.8" opacity=".55"/>
+        <path d="M480 482Q600 521 720 482" fill="none" stroke="#37250f" stroke-width="6" opacity=".85"/>
+        <path d="M480 490Q600 529 720 490" fill="none" stroke="#f6d993" stroke-width="1.8" opacity=".48"/>
+        <!-- upper rune band -->
+        <g fill="#2a1909" opacity=".72">
+          <path d="M512 366l8 11-8 11-8-11zM544 371l7 10-7 10-7-10zM576 374l7 10-7 10-7-10zM608 375l7 10-7 10-7-10zM640 374l7 10-7 10-7-10zM672 371l7 10-7 10-7-10zM700 366l8 11-8 11-8-11z"/>
+        </g>
+        <!-- central reliquary gear & omega -->
+        <circle cx="600" cy="478" r="84" fill="#1a1007" opacity=".34"/>
+        <circle cx="600" cy="478" r="74" fill="none" stroke="#34220d" stroke-width="2.4"/>
+        <circle cx="600" cy="478" r="69" fill="none" stroke="#f6d993" stroke-width="1" opacity=".4"/>
+        <g data-gear data-teeth="16" data-radius="61" data-root="51" data-hole="31" data-spokes="0" data-cut="0" transform="translate(600 478)" fill="url(#bfBronze)" stroke="#2a1a09" stroke-width="1.6"></g>
+        <circle cx="600" cy="478" r="31" fill="#2b1a0a" stroke="#e2bb70" stroke-width="2"/>
+        <path d="M588 463C577 472 574 493 585 500H592V493H588C584 488 586 475 592 467L588 463Z" fill="#e8c57e"/>
+        <path d="M612 463C623 472 626 493 615 500H608V493H612C616 488 614 475 608 467L612 463Z" fill="#e8c57e"/>
+        <path d="M590 500H610" fill="none" stroke="#e8c57e" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M600 459V496" fill="none" stroke="#e8c57e" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- lower lilies / small cuts -->
+        <g fill="none" stroke="#2a1909" stroke-width="2.2" opacity=".76">
+          <path d="M540 542q-10 14 0 27q8-13 0-27zM561 538q-8 12 0 22q7-10 0-22zM660 542q10 14 0 27q-8-13 0-27zM639 538q8 12 0 22q-7-10 0-22z"/>
+        </g>
+        <!-- lip band -->
+        <path d="M346 591C390 610 477 621 600 621C723 621 810 610 854 591L862 624C816 643 726 654 600 654C474 654 384 643 338 624Z" fill="url(#bfLip)" stroke="#2a1a09" stroke-width="2.4"/>
+        <path d="M350 603C394 621 478 632 600 632C722 632 806 621 850 603" fill="none" stroke="#ffe6ad" stroke-width="2" opacity=".42"/>
+        <path d="M345 628C391 648 477 660 600 660C723 660 809 648 855 628" fill="none" stroke="#201207" stroke-width="3" opacity=".7"/>
+        <!-- lip rivets -->
+        <g fill="#f1d28d" opacity=".8">
+          <circle cx="400" cy="627" r="3.3"/><circle cx="454" cy="638" r="3.3"/><circle cx="514" cy="645" r="3.3"/><circle cx="574" cy="649" r="3.3"/>
+          <circle cx="686" cy="649" r="3.3"/><circle cx="746" cy="645" r="3.3"/><circle cx="806" cy="638" r="3.3"/><circle cx="860" cy="627" r="3.3"/>
+        </g>
+        <g fill="#1e1208" opacity=".7">
+          <circle cx="428" cy="633" r="2"/><circle cx="484" cy="642" r="2"/><circle cx="544" cy="648" r="2"/><circle cx="600" cy="649" r="2"/><circle cx="656" cy="648" r="2"/><circle cx="716" cy="642" r="2"/><circle cx="772" cy="633" r="2"/><circle cx="832" cy="622" r="2"/>
+        </g>
+        <!-- clapper -->
+        <g id="bellClapper" class="bell-clapper">
+          <path d="M600 602V701" fill="none" stroke="url(#bfBronzeDark)" stroke-width="16" stroke-linecap="round"/>
+          <path d="M594 604V694" fill="none" stroke="#f0cd88" stroke-width="3" stroke-linecap="round" opacity=".28"/>
+          <circle cx="600" cy="715" r="35" fill="url(#bfClapper)" stroke="#281808" stroke-width="3"/>
+          <circle cx="588" cy="702" r="11" fill="#ffe9b7" opacity=".25"/>
+          <path d="M575 731Q600 749 625 731" fill="none" stroke="#f4d38e" stroke-width="2" opacity=".35"/>
+        </g>
+      </g>
+
+      <!-- impact flash and shockwaves -->
+      <circle id="bellImpactFlash" cx="600" cy="520" r="330" fill="url(#bfFlash)" opacity="0"/>
+      <g id="bellShockwaves" fill="none" stroke="#f5cd7d" stroke-width="2.5">
+        <circle class="bell-shockwave" cx="600" cy="535" r="175" opacity="0"/>
+        <circle class="bell-shockwave" cx="600" cy="535" r="175" opacity="0"/>
+        <circle class="bell-shockwave" cx="600" cy="535" r="175" opacity="0"/>
+      </g>
+      <!-- floor mist -->
+      <ellipse cx="600" cy="780" rx="520" ry="90" fill="#050505" opacity=".6"/>
+    </svg>
+    <div class="bell-sparks" id="bellSparks" aria-hidden="true"></div>
+  </div>
+
+  <div class="bell-vignette" aria-hidden="true"></div>
+  <div class="bell-title-wrap">
+    <div class="eyebrow">RITE II <span class="diamond">◆</span> THE THREE TOLLS</div>
+    <h1 class="bell-title"><span class="gold-title">统御大钟</span><span class="bell-title-dot">·</span><span class="bell-title-red">三响</span></h1>
+    <div class="bell-latin">THE SOVEREIGN BELL</div>
+    <div class="bell-title-rule"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-diamond"></use></svg><span></span></div>
+  </div>
+
+  <div class="bell-prayers" id="bellPrayers" aria-hidden="true" data-testid="bell-prayers">
+    <div class="bell-prayer-line" data-toll="0"><span class="prayer-mark">Ⅰ</span><span class="prayer-text">鸣大钟一次！推送杠杆，启动活塞与泵……</span></div>
+    <div class="bell-prayer-line" data-toll="1"><span class="prayer-mark">Ⅱ</span><span class="prayer-text">鸣大钟两次！按下按钮，发动引擎，点燃涡轮，注入生命……</span></div>
+    <div class="bell-prayer-line" data-toll="2"><span class="prayer-mark">Ⅲ</span><span class="prayer-text">鸣大钟三次！赞美万机之神！</span></div>
+  </div>
+
+  <button id="bellPrompt" class="bell-prompt" type="button" hidden>
+    <span class="bell-prompt-icon" aria-hidden="true">◈</span>
+    <span class="bell-prompt-copy"><strong>点击以鸣钟</strong><em>TOLL THE SOVEREIGN BELL</em></span>
+  </button>
+
+  <div class="bell-fallback-note" id="bellFallbackNote" hidden>
+    <span class="note-orb"></span> 钟楼圣物未至 <i>·</i> 圣咏钟声由机魂合成
+  </div>
+
+  <button id="bellSkip" class="skip-btn" type="button" data-testid="bell-skip">
+    <span>跳过仪式</span><span class="skip-key">(ESC)</span>
+  </button>
+
+  <div class="phase-footer bell-foot">
+    <span>THE SOVEREIGN BELL <i>//</i> 三响启明 · 万机臣服</span>
+    <span id="bellCounter">Ⅰ · Ⅱ · Ⅲ</span>
+  </div>
+</section>
+
+<!-- ══════════════ PHASE 2B · WELCOME ══════════════ -->
+<section id="phase-welcome" class="phase welcome-phase" data-phase="welcome" aria-label="全知圣殿迎宾幕" aria-hidden="true" inert data-testid="phase-welcome">
+  <div class="welcome-backdrop" aria-hidden="true">
+    <div class="ambient-sanctum-bg welcome-sanctum-bg"></div>
+    <div class="welcome-ray welcome-ray-center"></div>
+    <div class="welcome-ray welcome-ray-left"></div>
+    <div class="welcome-ray welcome-ray-right"></div>
+    <div class="welcome-cog welcome-cog-outer">
+      <svg viewBox="-200 -200 400 400">
+        <g data-gear data-teeth="36" data-radius="186" data-root="168" data-hole="130" data-spokes="0" fill="none" stroke="currentColor" stroke-width="1.5"></g>
+        <circle cx="0" cy="0" r="116" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 9"/>
+      </svg>
+    </div>
+    <div class="welcome-cog welcome-cog-inner">
+      <svg viewBox="-160 -160 320 320">
+        <g data-gear data-teeth="22" data-radius="146" data-root="131" data-hole="108" data-spokes="0" fill="none" stroke="currentColor" stroke-width="1.2"></g>
+        <circle cx="0" cy="0" r="96" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 8"/>
+      </svg>
+    </div>
+    <svg class="welcome-arch" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#C5A059">
+        <path d="M0 900V310C0 190 120 92 296 50Q520 -6 720 82Q920 -6 1144 50C1320 92 1440 190 1440 310V900" stroke-width="1.5" opacity=".28"/>
+        <path d="M42 900V330C42 224 148 134 316 96Q530 42 720 122Q910 42 1124 96C1292 134 1398 224 1398 330V900" stroke-width="1" opacity=".2"/>
+        <path d="M90 900V356C90 262 182 180 338 142Q540 92 720 162Q900 92 1102 142C1258 180 1350 262 1350 356V900" stroke-width=".8" opacity=".14"/>
+        <path d="M720 82V214M522 54V138M918 54V138M300 188V250M1140 188V250" opacity=".25"/>
+        <circle cx="720" cy="196" r="34" stroke-width="1.5" opacity=".35"/>
+        <circle cx="720" cy="196" r="25" stroke-width="1" stroke-dasharray="2 7" opacity=".4"/>
+        <path d="M720 163l9 24 24 9-24 9-9 24-9-24-24-9 24-9z" opacity=".55"/>
+        <path d="M130 334l14 22-14 22-14-22zM1310 334l14 22-14 22-14-22z" opacity=".55"/>
+        <path d="M194 308H438M1002 308H1246" opacity=".28"/>
+      </g>
+    </svg>
+    <div class="welcome-halo"></div>
+    <div class="welcome-embers" id="welcomeEmbers"></div>
+  </div>
+
+  <header class="phase-top welcome-top">
+    <div class="mini-brand">
+      <svg class="mini-sigil" viewBox="0 0 200 220" aria-hidden="true"><use href="#sanctum-sigil"></use></svg>
+      <div class="mini-brand-copy"><strong>全知圣殿</strong><span>OMNISSIAH SANCTUM</span></div>
+    </div>
+    <div class="rite-tag"><span>RITE III</span><i></i><span>ADVENTUS MAGOS</span></div>
+  </header>
+
+  <main class="welcome-center">
+    <div class="welcome-crest" aria-hidden="true">
+      <span class="crest-wing left"></span>
+      <svg viewBox="0 0 200 220"><use href="#sanctum-sigil"></use></svg>
+      <span class="crest-wing right"></span>
+    </div>
+    <div class="eyebrow welcome-eyebrow">IN NOMINE MACHINAE DEI <span class="diamond">✦</span> 万机之神 · 圣殿启明</div>
+    <div class="welcome-rule" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><use href="#icon-diamond"></use></svg><span></span></div>
+    <h1 class="welcome-title" id="welcomeTitle" data-testid="welcome-title" role="heading" aria-level="1" aria-label="Alpha-01逻辑铸造界贤者，欢迎回到全知圣殿！">
+      <span class="welcome-line line-one" id="welcomeLine1"></span>
+      <span class="welcome-line line-two" id="welcomeLine2"></span>
+    </h1>
+    <div class="welcome-rule small" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><use href="#icon-diamond"></use></svg><span></span></div>
+    <p class="welcome-latin">THE ALL-KNOWING SANCTUM AWAITS ITS MAGOS</p>
+    <p class="welcome-vox-line" id="welcomeVoxLine"><span class="vox-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="welcomeVoxText">机魂已备妥迎宾圣咏</span></p>
+    <p class="welcome-hint" id="welcomeHint">轻触任意处或按 <kbd>Enter</kbd> · 步入圣殿</p>
+  </main>
+
+  <button id="welcomeSkip" class="skip-btn welcome-skip" type="button" data-testid="welcome-skip">
+    <span>跳过迎宾</span><span class="skip-key">(ENTER)</span>
+  </button>
+
+  <div class="phase-footer welcome-foot">
+    <span>ADVENTUS MAGOS <i>//</i> 以真名迎归贤者</span>
+    <span>ANNO MECHANICUS 012.M42 <i>·</i> DOMUS OMNISSIAH</span>
+  </div>
+</section>
+
+<!-- ══════════════ PHASE 3 · MAIN SANCTUM ══════════════ -->
+<div id="app-shell" class="app-shell" aria-hidden="true" inert data-testid="app-shell">
+  <div class="sanctum-backdrop" aria-hidden="true">
+    <div class="ambient-sanctum-bg sanctum-cathedral-bg"></div>
+    <div class="sanctum-nebula nebula-a"></div>
+    <div class="sanctum-nebula nebula-b"></div>
+    <svg class="sanctum-arches" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#C5A059">
+        <path d="M50 900V280Q50 110 250 55Q420 12 600 100Q780 12 950 55Q1150 110 1150 280V900" stroke-width="1.4" opacity=".18"/>
+        <path d="M92 900V300Q92 148 274 98Q432 56 600 138Q768 56 926 98Q1108 148 1108 300V900" opacity=".11"/>
+        <path d="M600 100V240M600 0V58M112 900V410M1088 900V410" opacity=".14"/>
+        <path d="M115 388H390M810 388H1085" opacity=".12"/>
+      </g>
+    </svg>
+    <div class="sanctum-cog cog-one">
+      <svg viewBox="-200 -200 400 400">
+        <g data-gear data-teeth="28" data-radius="182" data-root="166" data-hole="122" data-spokes="0" fill="none" stroke="currentColor" stroke-width="1.6"></g>
+        <circle cx="0" cy="0" r="108" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 12"/>
+      </svg>
+    </div>
+    <div class="sanctum-cog cog-two">
+      <svg viewBox="-200 -200 400 400">
+        <g data-gear data-teeth="20" data-radius="170" data-root="153" data-hole="105" data-spokes="0" fill="none" stroke="currentColor" stroke-width="1.4"></g>
+        <circle cx="0" cy="0" r="92" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 10"/>
+      </svg>
+    </div>
+    <div class="sanctum-ember-field" id="sanctumEmbers"></div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" aria-label="圣殿导航">
+    <div class="sidebar-aura" aria-hidden="true"></div>
+    <div class="sidebar-rail" aria-hidden="true"></div>
+    <div class="brand">
+      <div class="brand-sigil-wrap">
+        <svg class="brand-sigil" viewBox="0 0 200 220" aria-hidden="true"><use href="#sanctum-sigil"></use></svg>
+      </div>
+      <div class="brand-copy">
+        <div class="brand-eyebrow">OMNISSIAH SANCTUM</div>
+        <div class="brand-title">全知圣殿</div>
+        <div class="brand-sub">机魂唤醒协议 <span>·</span> LAUNCHER</div>
+      </div>
+    </div>
+
+    <div class="sidebar-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+
+    <div class="nav-label"><span>圣殿卷宗</span><em>SANCTUM INDEX</em></div>
+    <nav class="nav-tabs" role="tablist" aria-label="圣殿模块" aria-orientation="vertical">
+      <button class="nav-tab" id="tab-dossier" type="button" role="tab" aria-selected="false" aria-controls="panel-dossier" tabindex="-1" data-tab="dossier" data-testid="tab-dossier">
+        <span class="nav-index">01</span>
+        <svg class="nav-icon" aria-hidden="true"><use href="#icon-dossier"></use></svg>
+        <span class="nav-copy"><strong>贤者档案</strong><em>MAGOS DOSSIER</em></span>
+        <span class="nav-notch" aria-hidden="true"></span>
+      </button>
+      <button class="nav-tab" id="tab-altar" type="button" role="tab" aria-selected="false" aria-controls="panel-altar" tabindex="-1" data-tab="altar" data-testid="tab-altar">
+        <span class="nav-index">02</span>
+        <svg class="nav-icon" aria-hidden="true"><use href="#icon-altar"></use></svg>
+        <span class="nav-copy"><strong>祝圣祈祷台</strong><em>CONSECRATION ALTAR</em></span>
+        <span class="nav-notch" aria-hidden="true"></span>
+      </button>
+    </nav>
+
+    <div class="sidebar-quote">
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <p>血肉苦弱，<br>机械飞升。</p>
+      <small>CARO INFIRMA <i>·</i> MACHINA INVICTA</small>
+    </div>
+
+    <div class="sidebar-fill" aria-hidden="true">
+      <span class="fill-line"></span>
+      <svg viewBox="-100 -100 200 200"><g data-gear data-teeth="16" data-radius="72" data-root="61" data-hole="38" data-spokes="6" data-cut="9" fill="none" stroke="currentColor" stroke-width="1.5"></g><circle r="28" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"/></svg>
+      <span class="fill-line"></span>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="footer-label">当前驻殿贤者 <em>RESIDENT MAGOS</em></div>
+      <div class="resident-name"><span id="sidebarIdentity">Alpha-01</span><i>·</i><span id="sidebarDomain">逻辑铸造界</span></div>
+      <div class="array-summary">
+        <span class="mini-orb" aria-hidden="true"></span>
+        <span id="sidebarOnline">0 / 4 沉思者在线</span>
+        <span class="mini-dots" id="sidebarDots" aria-hidden="true"></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <div class="main-column">
+    <header class="topbar">
+      <div class="topbar-title">
+        <div class="topbar-kicker">DOMUS OMNISSIAH <span>//</span> SANCTUM OS</div>
+        <div class="topbar-heading"><h1>全知圣殿</h1><span>OMNISSIAH SANCTUM</span></div>
+      </div>
+
+      <div class="topbar-live" id="topbarLive" data-state="online" aria-live="polite">
+        <span class="live-orb" aria-hidden="true"></span>
+        <div class="live-copy">
+          <strong id="liveLabel">机魂共鸣稳定</strong>
+          <small id="liveSub">圣殿总线 · 实时同步</small>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="resident-chip" title="当前驻殿贤者">
+          <span>MAGOS</span><strong id="topbarIdentity">Alpha-01</strong>
+        </div>
+        <div class="bgm-control" id="bgmControl">
+          <button id="bgmToggle" class="bgm-toggle" type="button" aria-pressed="true" aria-label="开关背景圣歌" data-testid="bgm-toggle">
+            <span class="bgm-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use id="bgmIconUse" href="#icon-sound-on"></use></svg></span>
+            <span class="bgm-text"><small>背景圣歌</small><strong id="bgmLabel" data-testid="bgm-label">圣歌</strong></span>
+          </button>
+          <div class="bgm-divider" aria-hidden="true"></div>
+          <input id="bgmVolume" class="bgm-volume" type="range" min="0" max="1" step="0.01" value="0.22" aria-label="背景圣歌音量" data-testid="bgm-volume">
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- MODULE 1 · MAGOS DOSSIER -->
+      <section class="tab-panel dossier-panel" id="panel-dossier" role="tabpanel" aria-labelledby="tab-dossier" data-panel="dossier" data-testid="panel-dossier" hidden>
+        <div class="dossier-inner">
+          <div class="panel-title-row">
+            <div class="panel-title">
+              <div class="eyebrow">MAGOS DOSSIER <span class="diamond">◆</span> IDENTITAS PERSONALIS</div>
+              <h2>贤者档案 <span class="h2-dot">·</span> <em>圣契封存</em></h2>
+            </div>
+            <p class="panel-lede">以真名与领域校准圣殿的迎宾祷词；亦在此调校四座沉思者阵列的圣物路径。</p>
+          </div>
+
+          <div class="dossier-grid">
+            <section class="dossier-sheet ornate-frame" data-corners aria-labelledby="dossierSheetTitle" data-testid="dossier-sheet">
+              <div class="sheet-wax" aria-hidden="true">
+                <svg viewBox="0 0 100 112">
+                  <path d="M35 69L24 110l17-10 8-22z" fill="#561010" stroke="#7a2220" stroke-width="1"/>
+                  <path d="M57 78l8 30-14-9-5-21z" fill="#5b1212" stroke="#7a2220" stroke-width="1"/>
+                  <path d="M50 4l8 5 9-1 4 8 8 3 1 9 6 7-4 8 2 9-7 6-1 9-9 2-6 7-9-3-9 3-6-7-9-2-1-9-7-6 2-9-4-8 6-7 1-9 8-3 4-8 9 1z" fill="#7d1717" stroke="#c25b45" stroke-width="1"/>
+                  <circle cx="50" cy="46" r="28" fill="none" stroke="#d7876c" stroke-width="1" opacity=".5"/>
+                  <circle cx="50" cy="46" r="23" fill="none" stroke="#3a0a0a" stroke-width="4" stroke-dasharray="5 4"/>
+                  <path d="M50 29l18 17-18 17-18-17z" fill="none" stroke="#e6bb90" stroke-width="1.4"/>
+                  <path d="M50 35v22M40 46h20" fill="none" stroke="#e6bb90" stroke-width="1.4"/>
+                  <circle cx="50" cy="46" r="4" fill="#e6bb90"/>
+                </svg>
+              </div>
+
+              <header class="sheet-head">
+                <span class="sheet-folio">FOLIO I</span>
+                <div class="sheet-head-copy">
+                  <div class="eyebrow">IDENTITAS MAGOS</div>
+                  <h3 id="dossierSheetTitle">贤者身份卷宗</h3>
+                </div>
+              </header>
+              <div class="sheet-rule" aria-hidden="true"><span></span><i>◆</i><span></span></div>
+
+              <div class="dossier-field">
+                <label for="identityInput">身份编号 <em>IDENTITY DESIGNATION</em></label>
+                <div class="input-shell">
+                  <span class="input-prefix" aria-hidden="true">✠</span>
+                  <input id="identityInput" name="identity" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="例：Alpha-01" data-testid="identity-input">
+                  <span class="input-nail" aria-hidden="true"></span>
+                </div>
+                <small class="field-hint">镌刻于圣殿迎宾祷词的开端。</small>
+              </div>
+
+              <div class="dossier-field">
+                <label for="domainInput">领域编号 <em>DOMAIN DESIGNATION</em></label>
+                <div class="input-shell">
+                  <span class="input-prefix" aria-hidden="true">⌬</span>
+                  <input id="domainInput" name="domain" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="例：逻辑铸造界" data-testid="domain-input">
+                  <span class="input-nail" aria-hidden="true"></span>
+                </div>
+                <small class="field-hint">你以智慧与机魂守望的疆域。</small>
+              </div>
+
+              <div class="phrase-inscription">
+                <div class="inscription-label"><span>迎宾祷词预览</span><em>ADVENTUS INVOCATIO</em></div>
+                <p id="phrasePreview" data-testid="phrase-preview">Alpha-01逻辑铸造界贤者，欢迎回到全知圣殿！</p>
+              </div>
+
+              <div class="form-status" id="dossierStatus" role="status" aria-live="polite"></div>
+
+              <div class="dossier-actions">
+                <button class="btn btn-secondary" id="saveDossierBtn" type="button" data-testid="save-dossier">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-save"></use></svg><span>保存档案</span>
+                </button>
+                <button class="btn btn-primary btn-voice" id="rebuildVoiceBtn" type="button" data-testid="rebuild-voice">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-voice"></use></svg><span>重铸语音并试听</span>
+                </button>
+              </div>
+
+              <div class="sheet-toggle-row">
+                <label class="ritual-toggle" for="skipBellToggle">
+                  <span class="toggle-copy">
+                    <strong>下次启动跳过开场大钟视频</strong>
+                    <em>OMITTO CAMPANAM · SKIP SOVEREIGN BELL</em>
+                  </span>
+                  <input type="checkbox" id="skipBellToggle" data-testid="skip-bell-toggle">
+                  <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <div class="sheet-footmark" aria-hidden="true"><span></span><em>SIGILLUM OMNISSIAH · RVBEVM SANCTUM</em><span></span></div>
+            </section>
+
+            <section class="array-panel ornate-frame" data-corners aria-labelledby="arrayTitle" data-testid="array-panel">
+              <header class="array-head">
+                <div class="array-head-copy">
+                  <div class="eyebrow">COGITATOR ARRAY <span class="diamond">◆</span> RELIQUARY PATHS</div>
+                  <h3 id="arrayTitle">沉思者阵列圣物路径校准</h3>
+                </div>
+                <div class="array-head-meta"><span class="pulse-dot" aria-hidden="true"></span><span id="arrayHeadOnline">0 / 4 在线</span></div>
+              </header>
+
+              <details class="array-details" id="arrayDetails" open>
+                <summary>
+                  <span class="summary-lead"><span class="summary-diamond" aria-hidden="true">◆</span> 四重阵列圣契 <em>· 展开 / 收起</em></span>
+                  <span class="summary-meta">路径 / AppID / 进程印记</span>
+                  <svg class="summary-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="array-list" id="arrayList" data-testid="array-list"></div>
+              </details>
+
+              <p class="array-note"><span aria-hidden="true">✦</span> 仅唤醒状态为「离线」的阵列；已在线者将被圣约跳过。校准后自动与机魂同步。</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 2 · CONSECRATION ALTAR -->
+      <section class="tab-panel altar-panel" id="panel-altar" role="tabpanel" aria-labelledby="tab-altar" data-panel="altar" data-testid="panel-altar" hidden>
+        <div class="altar-inner">
+          <div class="altar-title-row">
+            <span class="title-wing left" aria-hidden="true"></span>
+            <div class="altar-title">
+              <div class="eyebrow">CONSECRATION ALTAR <span class="diamond">◆</span> RITE OF ANOINTMENT</div>
+              <h2>祝圣祈祷台</h2>
+            </div>
+            <span class="title-wing right" aria-hidden="true"></span>
+          </div>
+
+          <div class="triptych-wrap">
+            <div class="triptych-halo" aria-hidden="true">
+              <svg viewBox="0 0 600 600">
+                <defs>
+                  <radialGradient id="haloGlowGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stop-color="#E5A93C" stop-opacity=".3"/>
+                    <stop offset=".55" stop-color="#8B1A1A" stop-opacity=".16"/>
+                    <stop offset="1" stop-color="#8B1A1A" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="300" cy="300" r="215" fill="url(#haloGlowGrad)"/>
+                <g class="halo-rotor">
+                  <g data-gear data-teeth="36" data-radius="276" data-root="258" data-hole="219" data-spokes="0" fill="none" stroke="currentColor" stroke-width="1.5"></g>
+                  <circle cx="300" cy="300" r="206" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 10"/>
+                  <path d="M300 20V62M300 538V580M20 300H62M538 300H580" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <path d="M300 14l7 14-7 14-7-14zM300 558l7 14-7 14-7-14zM14 300l14-7 14 7-14 7zM558 300l14-7 14 7-14 7z" fill="currentColor" opacity=".65"/>
+                </g>
+                <g class="halo-rotor halo-rotor-reverse">
+                  <circle cx="300" cy="300" r="190" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="16 12"/>
+                  <circle cx="300" cy="300" r="174" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="triptych" aria-label="圣像三联画：贝利萨留·考尔大贤者、欧姆弥赛亚、人类帝皇" data-testid="triptych">
+              <figure class="icon-card icon-cawl" data-testid="icon-cawl">
+                <div class="icon-glow">
+                  <div class="icon-frame">
+                    <img src="../assets/images/cawl.png" alt="贝利萨留·考尔大贤者圣像" width="1086" height="1448" decoding="async" draggable="false" onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');">
+                    <div class="icon-fallback" role="img" aria-label="贝利萨留·考尔大贤者 · 机械修会圣徽">
+                      <svg viewBox="0 0 200 220" aria-hidden="true"><use href="#sanctum-sigil"></use></svg>
+                    </div>
+                  </div>
+                  <span class="portrait-candle left" aria-hidden="true"></span>
+                  <span class="portrait-candle right" aria-hidden="true"></span>
+                </div>
+                <figcaption>
+                  <span class="icon-name">贝利萨留·考尔大贤者</span>
+                  <span class="icon-latin">ARCHMAGOS CAWL <i>·</i> GENEFATHER</span>
+                </figcaption>
+              </figure>
+
+              <figure class="icon-card icon-omnissiah" data-testid="icon-omnissiah">
+                <div class="icon-glow">
+                  <div class="icon-frame">
+                    <img src="../assets/images/omnissiah.png" alt="欧姆弥赛亚圣像 — 万机之神" width="1086" height="1448" decoding="async" draggable="false" onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');">
+                    <div class="icon-fallback" role="img" aria-label="欧姆弥赛亚 · 万机之神圣徽">
+                      <svg viewBox="0 0 200 220" aria-hidden="true"><use href="#sanctum-sigil"></use></svg>
+                    </div>
+                  </div>
+                  <span class="portrait-candle left" aria-hidden="true"></span>
+                  <span class="portrait-candle right" aria-hidden="true"></span>
+                  <span class="center-halo-pulse" aria-hidden="true"></span>
+                </div>
+                <figcaption>
+                  <span class="icon-name">欧姆弥赛亚</span>
+                  <span class="icon-latin">OMNISSIAH <i>·</i> DEUS MACHINA</span>
+                </figcaption>
+              </figure>
+
+              <figure class="icon-card icon-emperor" data-testid="icon-emperor">
+                <div class="icon-glow">
+                  <div class="icon-frame">
+                    <img src="../assets/images/emperor.png" alt="人类帝皇圣像" width="1086" height="1448" decoding="async" draggable="false" onerror="this.style.display='none';this.parentElement.classList.add('is-fallback');">
+                    <div class="icon-fallback" role="img" aria-label="人类帝皇 · 圣殿圣徽">
+                      <svg viewBox="0 0 200 220" aria-hidden="true"><use href="#sanctum-sigil"></use></svg>
+                    </div>
+                  </div>
+                  <span class="portrait-candle left" aria-hidden="true"></span>
+                  <span class="portrait-candle right" aria-hidden="true"></span>
+                </div>
+                <figcaption>
+                  <span class="icon-name">人类帝皇</span>
+                  <span class="icon-latin">IMPERATOR HOMINUM <i>·</i> LUX AETERNA</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="reliquary-grid">
+            <!-- COUNTERS -->
+            <aside class="counters-panel" aria-label="祝圣滴注计数">
+              <article class="metric-card ornate-lite">
+                <div class="metric-head"><span class="metric-glyph">✦</span><span>累计祝圣滴注</span><em>OLEUM TOTALE</em></div>
+                <div class="metric-value"><strong id="totalDrops" data-testid="total-drops">0</strong><span>滴</span></div>
+                <div class="metric-foot"><span class="metric-rule"></span><small>自圣殿初启 · 机魂长明</small></div>
+              </article>
+              <article class="metric-card ornate-lite">
+                <div class="metric-head"><span class="metric-glyph">◇</span><span>本次驻殿滴注</span><em>OLEUM SESSIONIS</em></div>
+                <div class="metric-value"><strong id="sessionDrops" data-testid="session-drops">0</strong><span>滴</span></div>
+                <div class="metric-foot"><span class="metric-rule"></span><small>此度驻殿 · 机魂恩典</small></div>
+              </article>
+            </aside>
+
+            <!-- APPARATUS -->
+            <div class="apparatus-column">
+              <div class="apparatus-stage" id="apparatusStage" data-testid="oil-apparatus">
+                <svg id="oilApparatus" class="oil-apparatus" viewBox="32 0 496 260" role="img" aria-label="圣油滴注圣器：玻璃储油圣杯、黄铜滴阀与齿轮圣碗" data-testid="oil-apparatus-svg">
+                  <defs>
+                    <linearGradient id="ap-brass" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#f3d797"/><stop offset=".24" stop-color="#c5a059"/><stop offset=".56" stop-color="#8c6932"/><stop offset=".82" stop-color="#5a401c"/><stop offset="1" stop-color="#b08645"/>
+                    </linearGradient>
+                    <linearGradient id="ap-brass-dark" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#5b431f"/><stop offset=".48" stop-color="#24170a"/><stop offset="1" stop-color="#61471f"/>
+                    </linearGradient>
+                    <linearGradient id="ap-glass" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#1c2423"/><stop offset=".45" stop-color="#0b1011"/><stop offset="1" stop-color="#241a10"/>
+                    </linearGradient>
+                    <linearGradient id="ap-oil" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#ffe38f"/><stop offset=".22" stop-color="#f2b546"/><stop offset=".62" stop-color="#bd6715"/><stop offset="1" stop-color="#512007"/>
+                    </linearGradient>
+                    <radialGradient id="ap-oil-pool" cx="50%" cy="42%" r="65%">
+                      <stop offset="0" stop-color="#ffe19a"/><stop offset=".33" stop-color="#e9ad42"/><stop offset=".72" stop-color="#9e5114"/><stop offset="1" stop-color="#4a1d06"/>
+                    </radialGradient>
+                    <linearGradient id="ap-bowl" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#b2894c"/><stop offset=".26" stop-color="#80602f"/><stop offset=".66" stop-color="#473218"/><stop offset="1" stop-color="#22150a"/>
+                    </linearGradient>
+                    <radialGradient id="ap-gear-gold" cx="42%" cy="32%" r="82%">
+                      <stop offset="0" stop-color="#f5d99b"/><stop offset=".45" stop-color="#ba8e4a"/><stop offset="1" stop-color="#583d1a"/>
+                    </radialGradient>
+                    <radialGradient id="ap-oil-glow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0" stop-color="#ffc65a" stop-opacity=".6"/><stop offset=".5" stop-color="#e5a93c" stop-opacity=".2"/><stop offset="1" stop-color="#E5A93C" stop-opacity="0"/>
+                    </radialGradient>
+                    <clipPath id="ap-vessel-clip"><path d="M192 36Q280 20 368 36L371 78Q280 100 189 78Z"/></clipPath>
+                    <clipPath id="ap-bowl-clip"><path d="M168 183C172 209 220 233 280 233C340 233 388 209 392 183Z"/></clipPath>
+                  </defs>
+
+                  <!-- faint halo and altar line -->
+                  <g class="ap-halo" aria-hidden="true">
+                    <circle cx="280" cy="132" r="140" fill="url(#ap-oil-glow)" opacity=".42"/>
+                    <circle cx="280" cy="132" r="126" fill="none" stroke="#c5a059" stroke-width=".8" opacity=".2" stroke-dasharray="1 7"/>
+                    <circle cx="280" cy="132" r="143" fill="none" stroke="#c5a059" stroke-width="1" opacity=".12"/>
+                    <path d="M80 251H480" fill="none" stroke="#c5a059" stroke-width="1" opacity=".24"/>
+                    <path d="M94 251l5-3.5 5 3.5-5 3.5zM456 251l5-3.5 5 3.5-5 3.5z" fill="#c5a059" opacity=".55"/>
+                  </g>
+
+                  <!-- reservoir and gothic cage -->
+                  <g class="ap-reservoir">
+                    <path d="M175 62C175 36 196 24 224 24C247 24 260 15 280 8C300 15 313 24 336 24C364 24 385 36 385 62" fill="none" stroke="url(#ap-brass)" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M184 62C184 42 200 32 224 32C246 32 259 23 280 16C301 23 314 32 336 32C360 32 376 42 376 62" fill="none" stroke="#6f562b" stroke-width="1.2" opacity=".8"/>
+                    <path d="M280 3l8 9-8 9-8-9z" fill="url(#ap-brass)" stroke="#f0d596" stroke-width=".8"/>
+                    <g fill="url(#ap-brass)" stroke="#2b1d0e" stroke-width="1">
+                      <rect x="167" y="34" width="8" height="52" rx="2"/><rect x="385" y="34" width="8" height="52" rx="2"/>
+                      <rect x="162" y="33" width="17" height="6" rx="2"/><rect x="381" y="33" width="17" height="6" rx="2"/>
+                      <rect x="162" y="80" width="17" height="7" rx="2"/><rect x="381" y="80" width="17" height="7" rx="2"/>
+                    </g>
+                    <path d="M175 42Q187 53 186 65M385 42Q373 53 374 65" fill="none" stroke="url(#ap-brass)" stroke-width="2" opacity=".85"/>
+                    <path d="M192 36Q280 20 368 36L371 78Q280 100 189 78Z" fill="url(#ap-glass)" stroke="url(#ap-brass)" stroke-width="3"/>
+                    <g clip-path="url(#ap-vessel-clip)">
+                      <path id="oilLiquid" d="M184 51Q208 46 232 51T280 51T328 51T376 51L376 102L184 102Z" fill="url(#ap-oil)"/>
+                      <path id="oilSurfaceLine" d="M184 51Q208 46 232 51T280 51T328 51T376 51" fill="none" stroke="#ffe6a8" stroke-width="1.4" opacity=".65"/>
+                      <ellipse cx="280" cy="64" rx="68" ry="18" fill="url(#ap-oil-glow)" opacity=".8"/>
+                      <g class="ap-bubbles" fill="#ffe5a4" opacity=".65">
+                        <circle class="ap-bubble bubble-1" cx="234" cy="82" r="2.3"/>
+                        <circle class="ap-bubble bubble-2" cx="258" cy="86" r="1.5"/>
+                        <circle class="ap-bubble bubble-3" cx="306" cy="84" r="2" opacity=".7"/>
+                        <circle class="ap-bubble bubble-4" cx="340" cy="82" r="1.3"/>
+                        <circle class="ap-bubble bubble-5" cx="272" cy="88" r="1.1"/>
+                      </g>
+                      <path d="M203 43L200 67" fill="none" stroke="#fff8e7" stroke-width="4" stroke-linecap="round" opacity=".12"/>
+                      <path d="M211 40L209 55" fill="none" stroke="#fff8e7" stroke-width="1.4" stroke-linecap="round" opacity=".32"/>
+                      <path d="M353 42Q361 60 354 78" fill="none" stroke="#fff8e7" stroke-width="2.5" opacity=".12"/>
+                      <path d="M359 46Q364 59 361 69" fill="none" stroke="#ffe5a3" stroke-width="1" opacity=".24"/>
+                      <g fill="#ffecc1">
+                        <circle class="ap-condense c1" cx="224" cy="42" r="1.7" opacity=".55"/>
+                        <circle class="ap-condense c2" cx="338" cy="44" r="1.1" opacity=".45"/>
+                        <circle class="ap-condense c3" cx="352" cy="35" r="1.4" opacity=".4"/>
+                        <circle class="ap-condense c4" cx="243" cy="33" r="1" opacity=".4"/>
+                        <circle class="ap-condense c5" cx="321" cy="36" r="1.8" opacity=".32"/>
+                      </g>
+                    </g>
+                    <path d="M197 37Q280 22 363 37" fill="none" stroke="#fff4d8" stroke-width="1" opacity=".36"/>
+                    <path d="M218 28Q280 14 342 28L351 35Q280 21 209 35Z" fill="url(#ap-brass)" stroke="#35240f" stroke-width="1"/>
+                    <circle cx="280" cy="26" r="5" fill="url(#ap-brass)" stroke="#2c1c0c"/><circle cx="280" cy="26" r="1.6" fill="#381b08"/>
+                    <circle cx="231" cy="29" r="1.8" fill="#3c280f" opacity=".8"/><circle cx="329" cy="29" r="1.8" fill="#3c280f" opacity=".8"/>
+                    <path d="M250 92Q280 100 310 92L310 102Q280 108 250 102Z" fill="url(#ap-brass)" stroke="#35240f" stroke-width="1"/>
+                    <rect x="268" y="103" width="24" height="14" fill="url(#ap-brass-dark)" stroke="url(#ap-brass)" stroke-width="1.4"/>
+                    <path d="M190 60H158Q142 60 142 76V103Q142 111 135 113" fill="none" stroke="url(#ap-brass)" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M190 59H158Q143 59 143 76V95" fill="none" stroke="#ffe4a5" stroke-width=".9" opacity=".45"/>
+                  </g>
+
+                  <!-- pressure gauge -->
+                  <g class="ap-gauge" aria-hidden="true">
+                    <circle cx="117" cy="130" r="22" fill="url(#ap-brass-dark)" stroke="url(#ap-brass)" stroke-width="4"/>
+                    <circle cx="117" cy="130" r="15" fill="#0d1110" stroke="#6d532b" stroke-width="1.4"/>
+                    <path d="M106 134a12 12 0 1 1 20-8" fill="none" stroke="#c5a059" stroke-width="1.4" opacity=".6"/>
+                    <path d="M117 117v3M128 121l-2 2M106 121l2 2" fill="none" stroke="#e5a93c" stroke-width="1.2" opacity=".85"/>
+                    <g id="gaugeNeedle" transform="rotate(-70 117 130)">
+                      <path d="M117 130V119" fill="none" stroke="#ffbe4d" stroke-width="2" stroke-linecap="round"/><circle cx="117" cy="130" r="2.7" fill="#ffbe4d"/>
+                    </g>
+                    <circle cx="117" cy="130" r="1.3" fill="#24160a"/>
+                    <path d="M128 111a20 20 0 0 1 7 11" fill="none" stroke="#fff8e7" stroke-width="1.2" stroke-linecap="round" opacity=".3"/>
+                    <circle cx="117" cy="107" r="2.8" fill="url(#ap-brass)"/>
+                    <path d="M107 153h20" fill="none" stroke="url(#ap-brass)" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- valve + nozzle -->
+                  <g class="ap-valve">
+                    <path d="M260 122H238Q224 122 224 111V101" fill="none" stroke="url(#ap-brass)" stroke-width="4"/>
+                    <rect x="258" y="115" width="45" height="16" rx="5" fill="url(#ap-brass)" stroke="#2f200f" stroke-width="1.2"/>
+                    <rect x="266" y="118" width="29" height="10" rx="3" fill="#24160a" opacity=".75"/>
+                    <ellipse cx="326" cy="130" rx="19" ry="4" fill="#000" opacity=".3"/>
+                    <rect x="299" y="119" width="20" height="9" rx="2" fill="url(#ap-brass)" stroke="#2f200f" stroke-width="1"/>
+                    <g id="valveWheel">
+                      <circle cx="326" cy="123" r="17" fill="none" stroke="url(#ap-brass)" stroke-width="4"/>
+                      <circle cx="326" cy="123" r="17" fill="none" stroke="#2c1d0e" stroke-width="1.2"/>
+                      <circle cx="326" cy="123" r="11.5" fill="none" stroke="url(#ap-brass)" stroke-width="2"/>
+                      <path d="M326 105V141M308 123H344M313 110L339 136M339 110L313 136" fill="none" stroke="url(#ap-brass)" stroke-width="2.4" stroke-linecap="round"/>
+                      <circle cx="326" cy="123" r="5" fill="url(#ap-brass)" stroke="#2c1d0e"/><circle cx="326" cy="123" r="1.8" fill="#2a1b0c"/>
+                    </g>
+                    <path d="M269 131L291 131L288 138L286 140V145H274V140L272 138Z" fill="url(#ap-brass)" stroke="#2f200f" stroke-width="1"/>
+                    <rect x="270" y="130" width="20" height="4" rx="1.5" fill="#d7b46e"/>
+                    <path d="M275 138H285" fill="none" stroke="#f3d797" stroke-width="1" opacity=".55"/>
+                    <circle cx="280" cy="146" r="8" fill="url(#ap-oil-glow)" opacity=".65"/>
+                  </g>
+
+                  <!-- gear reliquary bowl -->
+                  <g class="ap-bowl">
+                    <ellipse cx="280" cy="250" rx="118" ry="7" fill="#000" opacity=".55"/>
+                    <path d="M212 241Q238 236 247 233H313Q322 236 348 241L354 248Q280 254 206 248Z" fill="url(#ap-brass)" stroke="#28190a" stroke-width="1.2"/>
+                    <ellipse cx="280" cy="247" rx="74" ry="5.5" fill="none" stroke="#f1d494" stroke-width="1" opacity=".35"/>
+                    <path d="M265 221L258 235Q280 241 302 235L295 221Z" fill="url(#ap-brass-dark)" stroke="#2a1b0c" stroke-width="1.2"/>
+                    <circle cx="280" cy="232" r="7.5" fill="url(#ap-brass)" stroke="#2a1b0c"/><circle cx="280" cy="232" r="2.2" fill="#2a1b0c"/>
+                    <path d="M168 183C172 209 220 233 280 233C340 233 388 209 392 183Z" fill="url(#ap-bowl)" stroke="url(#ap-brass)" stroke-width="2.5"/>
+                    <g clip-path="url(#ap-bowl-clip)">
+                      <path d="M174 208Q280 239 386 208" fill="none" stroke="#e3c27f" stroke-width="1" opacity=".24"/>
+                      <path d="M180 217Q280 246 380 217" fill="none" stroke="#1a1007" stroke-width="1.6" opacity=".52"/>
+                      <g id="bowlGearLeft" data-gear data-teeth="9" data-radius="14.5" data-root="10.8" data-hole="3.4" data-spokes="4" data-cut="2.8" transform="translate(245 204)" fill="url(#ap-gear-gold)" stroke="#33210d" stroke-width=".7"></g>
+                      <g id="bowlGearRight" data-gear data-teeth="9" data-radius="14.5" data-root="10.8" data-hole="3.4" data-spokes="4" data-cut="2.8" transform="translate(317 204)" fill="url(#ap-gear-gold)" stroke="#33210d" stroke-width=".7"></g>
+                      <g id="bowlGearMain" data-gear data-teeth="12" data-radius="23" data-root="17.5" data-hole="5.2" data-spokes="5" data-cut="4.3" transform="translate(280 208)" fill="url(#ap-gear-gold)" stroke="#33210d" stroke-width=".9"></g>
+                      <path d="M185 190Q189 198 195 203" fill="none" stroke="#ffe0a0" stroke-width="2" stroke-linecap="round" opacity=".26"/>
+                    </g>
+                    <ellipse cx="280" cy="185" rx="114" ry="18" fill="url(#ap-brass-dark)"/>
+                    <ellipse cx="280" cy="183.5" rx="114" ry="17.5" fill="none" stroke="url(#ap-brass)" stroke-width="4.5"/>
+                    <ellipse cx="280" cy="182" rx="98" ry="12.2" fill="url(#ap-oil-pool)" stroke="#2e1b0a" stroke-width="2"/>
+                    <ellipse cx="280" cy="180.6" rx="90" ry="9" fill="none" stroke="#ffe2a0" stroke-width=".8" opacity=".25"/>
+                    <ellipse cx="256" cy="177" rx="27" ry="2.6" fill="#fff2cd" opacity=".27"/>
+                    <ellipse cx="307" cy="187" rx="33" ry="1.8" fill="#ffd57e" opacity=".22"/>
+                    <path d="M168 183l-4-5 5-4 4 4zM392 183l4-5-5-4-4 4z" fill="#e2bf7e" opacity=".8"/>
+                  </g>
+                </svg>
+                <canvas id="oilCanvas" class="oil-canvas" aria-hidden="true"></canvas>
+                <div class="apparatus-flash" id="apparatusFlash" aria-hidden="true"></div>
+                <div class="drip-blessing" id="dripBlessing" aria-hidden="true">+1 机魂愉悦</div>
+                <div class="steam-layer" id="steamLayer" aria-hidden="true"></div>
+              </div>
+              <div class="apparatus-caption"><span>圣油滴注圣器</span><em>OLEUM SANCTUM <i>·</i> STILLATIO MACHINAE</em></div>
+            </div>
+
+            <!-- CHARGE + LEVER -->
+            <aside class="charge-panel" aria-label="自动滴注充能与手动滴注">
+              <div class="gauge-panel ornate-lite">
+                <div class="gauge-head">
+                  <div class="gauge-title"><span class="gauge-glyph">◈</span><span>自动滴注充能进度条</span></div>
+                  <strong class="gauge-remaining" id="gaugeRemaining" data-testid="gauge-remaining">00:00</strong>
+                </div>
+                <div class="gauge-bar" id="gaugeBar" role="progressbar" aria-label="自动滴注充能进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-testid="gauge-bar">
+                  <div class="gauge-bar-track">
+                    <div class="gauge-bar-fill" id="gaugeFill" data-testid="gauge-fill"></div>
+                    <div class="gauge-bar-ticks" aria-hidden="true"></div>
+                    <div class="gauge-bar-rivets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="gauge-bar-marker" id="gaugeMarker" aria-hidden="true"><span></span></div>
+                </div>
+                <div class="gauge-ends">
+                  <span id="gaugeStart">10:00</span>
+                  <span class="gauge-ends-mid"><i>◆</i> 圣油凝聚 <i>◆</i></span>
+                  <span>00:00</span>
+                </div>
+              </div>
+
+              <button class="manual-lever" id="manualDripBtn" type="button" data-testid="manual-drip" aria-describedby="leverHint">
+                <span class="lever-illustration" aria-hidden="true">
+                  <svg viewBox="0 0 96 64">
+                    <defs>
+                      <linearGradient id="lever-brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d18c"/><stop offset=".48" stop-color="#b88d49"/><stop offset="1" stop-color="#6a4b21"/></linearGradient>
+                      <radialGradient id="lever-hub" cx="40%" cy="35%"><stop offset="0" stop-color="#ffe1a0"/><stop offset=".6" stop-color="#b78a43"/><stop offset="1" stop-color="#473014"/></radialGradient>
+                    </defs>
+                    <rect x="4" y="47" width="88" height="12" rx="3" fill="#17100a" stroke="#6c5128" stroke-width="1.2"/>
+                    <circle cx="28" cy="49" r="5" fill="#2b1c0d" stroke="#9e793b" stroke-width="1.3"/>
+                    <circle cx="72" cy="49" r="5" fill="#2b1c0d" stroke="#9e793b" stroke-width="1.3"/>
+                    <rect x="50" y="12" width="7" height="42" rx="3" fill="#20150a" stroke="#674a22" stroke-width="1"/>
+                    <g class="lever-arm">
+                      <rect x="46" y="9" width="15" height="34" rx="5" fill="url(#lever-brass)" stroke="#2c1d0d" stroke-width="1.5" transform="rotate(22 53 42)"/>
+                      <circle cx="65" cy="13" r="8.5" fill="#8e1c1c" stroke="#eccb86" stroke-width="2.3"/>
+                      <circle cx="62.5" cy="10.5" r="2.6" fill="#ffb67c" opacity=".45"/>
+                      <circle cx="53" cy="42" r="6.5" fill="url(#lever-hub)" stroke="#2c1d0d" stroke-width="1.3"/>
+                    </g>
+                  </svg>
+                </span>
+                <span class="lever-copy">
+                  <span class="lever-kicker">PULL THE LEVER <i>·</i> MANUAL ANOINTMENT</span>
+                  <strong class="lever-label" id="manualDripLabel">手动滴注圣油<span>（+1 滴）</span></strong>
+                </span>
+                <span class="lever-sheen" aria-hidden="true"></span>
+              </button>
+              <div class="lever-hint" id="leverHint" role="status" aria-live="polite"><span class="hint-orb" aria-hidden="true"></span><span id="leverHintText">拉动圣油阀 · 恭请机魂恩典</span></div>
+            </aside>
+          </div>
+
+          <div class="prayer-tablet" data-testid="prayer-tablet">
+            <span class="tablet-ornament left" aria-hidden="true"></span>
+            <div class="tablet-label"><span>圣油祷言</span><em>LITANY OF THE HOLY OIL</em></div>
+            <blockquote id="prayerText" data-testid="prayer-text" aria-live="polite">血肉苦弱，机械飞升。</blockquote>
+            <span class="tablet-ornament right" aria-hidden="true"></span>
+            <span class="tablet-seal" aria-hidden="true">✦</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <audio id="bgm" src="../assets/audio/bg_chant.mp3" loop preload="auto"></audio>
+</div>
+
+<noscript>
+  <div style="position:fixed;inset:0;z-index:9999;background:#0B0A0A;color:#d7c39a;display:grid;place-items:center;font-family:Georgia,serif;text-align:center;padding:32px;">
+    <div><h1 style="color:#C5A059;">全知圣殿 · 机魂唤醒协议</h1><p>此圣殿需要启用 JavaScript 以唤醒机魂。</p></div>
+  </div>
+</noscript>
+</body>
+</html>
